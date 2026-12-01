@@ -8,8 +8,11 @@
 # "Daybreak morning"). The gate wants UTF-8 text of 1 to 20
 # characters, a single word with no spaces, so the checks below
 # refuse anything that is not exactly one word before writing.
-# Usage: python3 main.py --output out
+# Usage: python3 main.py [--output out]
+# With no arguments it writes to MAKEFUN_OUTPUT_DIR, or /output when
+# that is unset, which is how the grader runs it: python3 -P -s main.py
 import argparse
+import os
 import sys
 from pathlib import Path
 
@@ -49,9 +52,9 @@ def write_word(folder):
 
 def main():
     parser = argparse.ArgumentParser(description="Write the one-word Monday entry.")
-    parser.add_argument("--output", required=True, help="folder to write entry.txt into")
+    parser.add_argument("--output", default=None, help="folder to write entry.txt into; without it, MAKEFUN_OUTPUT_DIR, else /output")
     args = parser.parse_args()
-    write_word(Path(args.output))
+    write_word(Path(args.output or os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"))
 
 
 if __name__ == "__main__":
